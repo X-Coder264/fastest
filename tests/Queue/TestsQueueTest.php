@@ -98,8 +98,8 @@ class TestsQueueTest extends TestCase
         $second = new TestSuite('second.php');
         $queue = new TestsQueue([$first, $second]);
 
-        $filtered = $queue->filter(static function (TestSuite $suite): bool {
-            return 'second.php' === $suite->getTestPath();
+        $filtered = $queue->filter(static function (?TestSuite $suite = null): bool {
+            return 'second.php' === $suite?->getTestPath();
         });
 
         $this->assertInstanceOf(TestsQueue::class, $filtered);
