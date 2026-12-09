@@ -4,8 +4,10 @@ namespace Liuggio\Fastest\Queue;
 
 use Doctrine\Common\Collections\ArrayCollection;
 
-// Keep the variants outside PSR-4 directories so classmaps and static analysis
-// see only the installed native signature. Register lazily to preserve bootstrap behavior.
+// Composer loads this bootstrap via autoload.files in composer.json.
+// The lazy autoloader selects the trait for the installed ArrayCollection::add() signature.
+// Both variants live under compat/, outside the PSR-4 roots, so Composer and PHPStan
+// don't discover two definitions of the same trait.
 spl_autoload_register(static function (string $class): void {
     if (TestsQueueAddTrait::class !== $class) {
         return;
